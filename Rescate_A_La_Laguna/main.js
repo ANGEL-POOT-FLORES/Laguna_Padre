@@ -259,13 +259,13 @@ const seccionesInfo = {
 
       <!-- GALERÍA FOTOGRÁFICA REAL -->
       <h3 style="color:var(--acento-verde); font-size:1.08rem; margin-bottom:0.35rem;">📸 Galería Fotográfica Real (Levantamiento en Campo)</h3>
-      <p style="font-size:0.88rem;">Guarda tus 4 fotografías reales dentro de la carpeta <code>public/img/</code> con los siguientes nombres para que se muestren automáticamente:</p>
+      <p style="font-size:0.88rem;">Guarda tus 4 fotografías reales dentro de la carpeta <code>./img/</code> (junto a este <code>index.html</code>) con los siguientes nombres para que se muestren automáticamente:</p>
 
       <div class="galeria-grid">
         <div class="foto-card">
           <div class="foto-marco">
             <img src="./img/foto1-entorno.jpg" alt="Entorno natural de la Laguna del Padre" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto1-entorno.jpg</strong></span>
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>./img/foto1-entorno.jpg</strong></span>
           </div>
           <div class="foto-pie">
             <h4>Entorno Natural y Espejo de Agua</h4>
@@ -276,7 +276,7 @@ const seccionesInfo = {
         <div class="foto-card">
           <div class="foto-marco">
             <img src="./img/foto2-caminata.jpg" alt="Visitantes caminando en senderos" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto2-caminata.jpg</strong></span>
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>./img/foto2-caminata.jpg</strong></span>
           </div>
           <div class="foto-pie">
             <h4>Visitantes Caminando</h4>
@@ -287,7 +287,7 @@ const seccionesInfo = {
         <div class="foto-card">
           <div class="foto-marco">
             <img src="./img/foto3-viviendas.jpg" alt="Viviendas cercanas al polígono" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto3-viviendas.jpg</strong></span>
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>./img/foto3-viviendas.jpg</strong></span>
           </div>
           <div class="foto-pie">
             <h4>Viviendas Cercanas</h4>
@@ -298,7 +298,7 @@ const seccionesInfo = {
         <div class="foto-card">
           <div class="foto-marco">
             <img src="./img/foto4-comunidad.jpg" alt="Actividades comunitarias de rescate" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto4-comunidad.jpg</strong></span>
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>./img/foto4-comunidad.jpg</strong></span>
           </div>
           <div class="foto-pie">
             <h4>Actividades Comunitarias</h4>
@@ -727,10 +727,10 @@ function animar() {
     }
 
     ctx.beginPath();
-    ctx.ellipse(onda.x, onda.y, onda.radio * 1.6, onda.radio * 0.65, 0, 0, Math.PI * 2);
+    ctx.ellipse(onda.x, onda.y, onda.radio, onda.radio * 0.55, 0, 0, Math.PI * 2);
     ctx.strokeStyle = modoClaro
       ? `rgba(2, 132, 199, ${onda.opacidad})`
-      : `rgba(45, 212, 191, ${onda.opacidad})`;
+      : `rgba(56, 189, 248, ${onda.opacidad})`;
     ctx.lineWidth = 1.2;
     ctx.stroke();
   }
