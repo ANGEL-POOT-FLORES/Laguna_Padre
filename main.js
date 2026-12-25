@@ -1,758 +1,741 @@
-const DATOS_RESTAURANTE = {
-  nombre: "El Ruedo Snack Bar",
-  horario: "Horario: Martes a Domingo 2:00pm – 10:00pm",
-  pedidosOReservaciones: "Pedidos o Reservaciones: (984) 745 41 41",
-  direccion: "Av. Santiago Pacheco Cruz entre Calle 80a y 82 Felipe carrillo Puerto, Quintana Roo.",
-  facebook: "El Ruedo Snack Bar",
-  facebookUrl: "https://www.facebook.com/share/1KxRqjkS12/",
-  instagram: "ElRuedoSnackBar",
-  instagramUrl: "https://www.instagram.com/elruedosnackbar?gwpx=enRkNHd5NjhpNWxk",
-  logo: "assets/logo-el-ruedo.png",
-  logoAlt: "Logo circular de Snack bar el ruedo",
-  moneda: "MXN",
-  locale: "es-MX"
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// Referencias de la interfaz
+const btnMenuMovil = document.getElementById("btn-menu-movil");
+const menuNavegacion = document.getElementById("menu-navegacion");
+const botonesNav = document.querySelectorAll(".nav-btn");
+
+const btnLupa = document.getElementById("btn-lupa");
+const inputBuscador = document.getElementById("input-buscador");
+const btnTema = document.getElementById("btn-tema");
+
+const tituloSeccion = document.getElementById("titulo-seccion");
+const badgeEstado = document.getElementById("badge-estado");
+const contenidoSeccion = document.getElementById("contenido-seccion");
+const tarjetaCreador = document.getElementById("tarjeta-creador");
+const estadoTexto = document.getElementById("estado-texto");
+
+// Contenido completo de los 7 módulos obligatorios
+const seccionesInfo = {
+  "Inicio": {
+    badge: "Proyecto Ejido • TecNM Campus FCP",
+    html: `
+      <div class="faq-lista">
+        <article class="faq-item">
+          <h3>¿Qué es la Laguna del Padre?</h3>
+          <p>Es un cuerpo de agua natural y humedal estratégico del Ejido de Felipe Carrillo Puerto, Quintana Roo. Funciona como regulador hídrico, refugio de fauna nativa y espacio comunitario de educación ambiental y recreación sustentable.</p>
+        </article>
+        <article class="faq-item">
+          <h3>¿Por qué se llama Laguna del Padre?</h3>
+          <p>Su nombre proviene de la tradición oral de los pobladores de Felipe Carrillo Puerto, quienes relatan que en sus inmediaciones solía acudir o residir un sacerdote (padre) de la comunidad, convirtiéndose en un punto de referencia histórico y cultural para las familias locales.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Objetivo del Portal Web</h3>
+          <p>Impulsar el rescate ecológico, la apropiación comunitaria y el turismo de bajo impacto mediante información normativa clara, rutas de acceso y herramientas digitales de participación ciudadana.</p>
+        </article>
+      </div>
+      <div class="acciones-fila">
+        <button class="btn-accion" data-ir="Ubicación y Galería">📍 Ver Ubicación y Galería</button>
+        <button class="btn-accion" style="background-color:#0284c7" data-ir="Participación Ciudadana">📝 Formularios Ciudadanos</button>
+      </div>
+    `
+  },
+
+  "Actividades Recreativas": {
+    badge: "Módulo 1 • Uso Sustentable",
+    html: `
+      <p>Catálogo de actividades de bajo impacto ambiental permitidas en las zonas habilitadas de la laguna:</p>
+      <div class="grid-tarjetas">
+        <div class="mini-card">
+          <h4>🥾 Senderismo Interpretativo</h4>
+          <p>Recorridos a pie por brechas delimitadas en la selva mediana ribereña sin perturbar la vegetación nativa.</p>
+          <span class="etiqueta-meta">🕒 07:00 – 11:00 hrs | Zona Norte y Sendero Perimetral</span>
+        </div>
+        <div class="mini-card">
+          <h4>🚲 Ciclismo / Ruta BiciTec</h4>
+          <p>Circuito ecológico conectado con el Campus TecNM para movilidad limpia, deporte universitario y ecoturismo.</p>
+          <span class="etiqueta-meta">🕒 06:30 – 10:30 hrs | Circuito Perimetral Habilitado</span>
+        </div>
+        <div class="mini-card">
+          <h4>🦜 Avistamiento de Aves y Flora</h4>
+          <p>Observación silenciosa de garzas, martín pescador, tortugas de agua dulce, tulares y lirios acuáticos.</p>
+          <span class="etiqueta-meta">🕒 06:30 – 09:00 hrs | Mirador y Orilla Este</span>
+        </div>
+        <div class="mini-card">
+          <h4>👨‍👩‍👧‍👦 Convivencia Familiar</h4>
+          <p>Espacios de descanso y educación ambiental libre de plásticos de un solo uso y sin emisiones de ruido.</p>
+          <span class="etiqueta-meta">🕒 08:00 – 17:00 hrs | Área de Acceso Principal</span>
+        </div>
+      </div>
+    `
+  },
+
+  "Políticas y Reglamentos": {
+    badge: "Módulo 2 • Normas de Estancia",
+    html: `
+      <p>Para garantizar la seguridad de los visitantes y la conservación del humedal, toda estancia se rige por las siguientes disposiciones:</p>
+      <div class="faq-lista" style="margin-top:0.75rem;">
+        <article class="faq-item">
+          <h3>🗑️ Cero Residuos (Prohibición de Tirar Basura)</h3>
+          <p>Todo visitante debe llevarse consigo el 100% de sus residuos sólidos. Queda estrictamente prohibido arrojar plásticos, colillas, vidrio o desechos orgánicos al agua o maleza.</p>
+        </article>
+        <article class="faq-item">
+          <h3>🚫 Restricción de Alcohol y Fogatas</h3>
+          <p>Queda prohibido el ingreso y consumo de bebidas alcohólicas, sustancias nocivas, así como encender fogatas o pirotecnia que pongan en riesgo la selva circundante.</p>
+        </article>
+        <article class="faq-item">
+          <h3>🐢 Protección a la Fauna y Flora Silvestre</h3>
+          <p>No alimentar, capturar ni molestar a aves, peces o reptiles. Se prohíbe el uso de embarcaciones con motor de combustión y equipos de sonido a alto volumen.</p>
+        </article>
+        <article class="faq-item">
+          <h3>⏰ Horarios Oficiales de Acceso</h3>
+          <p>El acceso general está permitido de <strong>06:30 a 18:00 hrs</strong>. Visitas escolares o grupos mayores a 15 personas deben registrarse previamente en el módulo de solicitud.</p>
+        </article>
+      </div>
+    `
+  },
+
+  "Educación y Normativa": {
+    badge: "Módulo 3 • Marco Legal y Sustentable",
+    html: `
+      <p>Las acciones de rescate y cuidado de la Laguna del Padre se fundamentan en el marco jurídico ambiental vigente y acuerdos internacionales de sustentabilidad:</p>
+      <div class="faq-lista" style="margin-top:0.75rem;">
+        <article class="faq-item">
+          <h3>⚖️ LGEEPA (Ley General del Equilibrio Ecológico y la Protección al Ambiente)</h3>
+          <p>Establece la preservación y restauración del equilibrio ecológico, la prevención de la contaminación del agua (Arts. 117–121) y la participación corresponsable de la sociedad en la protección de ecosistemas acuáticos.</p>
+        </article>
+        <article class="faq-item">
+          <h3>🏛️ Reglamento Ecológico Municipal y Bando de Buen Gobierno</h3>
+          <p>Disposiciones del Municipio de Felipe Carrillo Puerto que sancionan la disposición clandestina de residuos sólidos, protegen los cuerpos de agua urbanos/ejidales y promueven la cultura cívica ambiental.</p>
+        </article>
+        <article class="faq-item">
+          <h3>🌍 Carta de la Tierra</h3>
+          <p>Principios éticos de respeto y cuidado a la comunidad de la vida, integridad ecológica y prevención de daños irreversibles como base moral para la educación de visitantes y estudiantes.</p>
+        </article>
+        <article class="faq-item">
+          <h3>📋 Agenda 21 (Programa 21)</h3>
+          <p>Enfoque de gestión local participativa ("pensar globalmente, actuar localmente") integrando al Ejido, autoridades municipales e instituciones educativas en la conservación de recursos hídricos.</p>
+        </article>
+      </div>
+    `
+  },
+
+  "Participación Ciudadana": {
+    badge: "Módulos 4, 5 y 6 • Formularios Activos",
+    html: `
+      <p>Selecciona la herramienta ciudadana que deseas utilizar:</p>
+      <div class="tabs-formularios" id="tabs-formularios">
+        <button type="button" class="tab-form-btn activo" data-form="form-grupos">1. Solicitud para Grupos</button>
+        <button type="button" class="tab-form-btn" data-form="form-incidencias">2. Reporte de Incidencias</button>
+        <button type="button" class="tab-form-btn" data-form="form-ideas">3. Buzón de Ideas y Mejoras</button>
+      </div>
+
+      <!-- FORMULARIO 4: SOLICITUD DE USO PARA GRUPOS -->
+      <div id="panel-form-grupos" class="panel-formulario">
+        <form id="form-grupos" class="formulario-bloque">
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="grp-responsable">Nombre del responsable / institución:</label>
+              <input type="text" id="grp-responsable" class="campo-input" placeholder="Ej. Ing. Carlos Méndez / TecNM" required />
+            </div>
+            <div class="campo-grupo">
+              <label for="grp-contacto">Teléfono o correo de contacto:</label>
+              <input type="text" id="grp-contacto" class="campo-input" placeholder="Ej. 983-123-4567" required />
+            </div>
+          </div>
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="grp-fecha">Fecha programada de visita:</label>
+              <input type="date" id="grp-fecha" class="campo-input" required />
+            </div>
+            <div class="campo-grupo">
+              <label for="grp-asistentes">Número estimado de asistentes:</label>
+              <input type="number" id="grp-asistentes" class="campo-input" min="2" max="150" placeholder="Ej. 25" required />
+            </div>
+          </div>
+          <div class="campo-grupo">
+            <label for="grp-actividad">Actividad a realizar:</label>
+            <select id="grp-actividad" class="campo-input">
+              <option value="Práctica académica / Educación ambiental">Práctica académica / Educación ambiental</option>
+              <option value="Jornada de limpieza y reforestación">Jornada de limpieza y reforestación</option>
+              <option value="Senderismo / Ruta BiciTec">Senderismo / Ruta BiciTec</option>
+              <option value="Convivencia comunitaria">Convivencia comunitaria</option>
+            </select>
+          </div>
+          <label class="checkbox-linea">
+            <input type="checkbox" id="grp-compromiso" required />
+            <span>Acepto el <strong>Compromiso Ambiental</strong>: respetar el reglamento de estancia, no dejar residuos y proteger la flora y fauna del Ejido.</span>
+          </label>
+          <button type="submit" class="btn-accion">Enviar Solicitud de Grupo</button>
+        </form>
+        <div id="res-form-grupos" class="resultado-caja" style="display:none;"></div>
+      </div>
+
+      <!-- FORMULARIO 5: REPORTE DE INCIDENCIAS -->
+      <div id="panel-form-incidencias" class="panel-formulario" style="display:none;">
+        <form id="form-incidencias" class="formulario-bloque">
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="inc-tipo">Tipo de anomalía detectada:</label>
+              <select id="inc-tipo" class="campo-input">
+                <option value="Acumulación de residuos / Basura">Acumulación de residuos / Basura</option>
+                <option value="Daños a infraestructura o señalética">Daños a infraestructura o señalética</option>
+                <option value="Fauna silvestre en riesgo">Fauna silvestre en riesgo</option>
+                <option value="Falta de vigilancia / Acceso indebido">Falta de vigilancia / Acceso indebido</option>
+              </select>
+            </div>
+            <div class="campo-grupo">
+              <label for="inc-ubicacion">Ubicación o referencia en la laguna:</label>
+              <input type="text" id="inc-ubicacion" class="campo-input" placeholder="Ej. Acceso principal / Orilla norte" required />
+            </div>
+          </div>
+          <div class="campo-grupo">
+            <label for="inc-descripcion">Descripción detallada de la incidencia:</label>
+            <textarea id="inc-descripcion" class="campo-input" placeholder="Describe lo observado para canalizarlo al comité ejidal..." required></textarea>
+          </div>
+          <button type="submit" class="btn-accion" style="background-color:#d97706;">Registrar Reporte Ciudadano</button>
+        </form>
+        <div id="res-form-incidencias" class="resultado-caja" style="display:none;"></div>
+      </div>
+
+      <!-- FORMULARIO 6: BUZÓN DE IDEAS Y MEJORAS -->
+      <div id="panel-form-ideas" class="panel-formulario" style="display:none;">
+        <form id="form-ideas" class="formulario-bloque">
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="idea-autor">Tu nombre (opcional):</label>
+              <input type="text" id="idea-autor" class="campo-input" placeholder="Ej. Visitante / Estudiante TecNM" />
+            </div>
+            <div class="campo-grupo">
+              <label for="idea-categoria">Categoría de la propuesta:</label>
+              <select id="idea-categoria" class="campo-input">
+                <option value="Infraestructura ecológica">Infraestructura ecológica (señalética, bancas, botes)</option>
+                <option value="Actividad comunitaria">Actividad comunitaria o taller ambiental</option>
+                <option value="Conservación y monitoreo">Conservación y monitoreo del agua</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo-grupo">
+            <label for="idea-texto">Tu idea o mejora sustentable:</label>
+            <textarea id="idea-texto" class="campo-input" placeholder="Propón mejoras que puedan implementarse en la Laguna del Padre..." required></textarea>
+          </div>
+          <button type="submit" class="btn-accion" style="background-color:#0284c7;">Enviar al Buzón de Ideas</button>
+        </form>
+        <div id="res-form-ideas" class="resultado-caja" style="display:none;"></div>
+      </div>
+    `
+  },
+
+  "Ubicación y Galería": {
+    badge: "Módulo 7 • Laguna del Padre y Campo",
+    html: `
+      <p><strong>Ubicación Geográfica:</strong> El cuerpo de agua de la <strong>Laguna del Padre</strong> (registrado en mapas como <em>LAGUNA TEC</em>) se encuentra sobre el <strong>Camino Carrillo Puerto - Sian Ka'an</strong> en Felipe Carrillo Puerto, Quintana Roo, con conexión directa desde el Campus TecNM mediante la <strong>Ruta BiciTec</strong>.</p>
+
+      <div class="grid-tarjetas">
+        <div class="mini-card">
+          <h4>🏫 Desde Campus TecNM FCP</h4>
+          <p>Conexión directa por la Ruta BiciTec hacia el camino a Sian Ka'an, ideal para prácticas académicas y movilidad limpia.</p>
+        </div>
+        <div class="mini-card">
+          <h4>🏙️ Desde el Centro de FCP</h4>
+          <p>Salida directa tomando el Camino Carrillo Puerto - Sian Ka'an hacia el este hasta el espejo de agua de la laguna.</p>
+        </div>
+      </div>
+
+      <!-- Mapa enfocado exactamente en la Laguna del Padre (LAGUNA TEC) -->
+      <div class="mapa-contenedor">
+        <iframe
+          title="Mapa de ubicación exacta de la Laguna del Padre (LAGUNA TEC)"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=LAGUNA+TEC,+Felipe+Carrillo+Puerto,+Quintana+Roo&t=k&z=17&output=embed"
+        ></iframe>
+      </div>
+
+      <div class="acciones-fila" style="margin-top:0.5rem; margin-bottom:1.25rem;">
+        <a href="https://www.google.com/maps/dir/Tecnol%C3%B3gico+Nacional+de+M%C3%A9xico+Campus+Felipe+Carrillo+Puerto/LAGUNA+TEC,+Felipe+Carrillo+Puerto,+Quintana+Roo" target="_blank" rel="noopener noreferrer" class="btn-accion">🧭 Trazar Ruta desde Campus TecNM a la Laguna</a>
+      </div>
+
+      <!-- GALERÍA FOTOGRÁFICA REAL -->
+      <h3 style="color:var(--acento-verde); font-size:1.08rem; margin-bottom:0.35rem;">📸 Galería Fotográfica Real (Levantamiento en Campo)</h3>
+      <p style="font-size:0.88rem;">Guarda tus 4 fotografías reales dentro de la carpeta <code>public/img/</code> con los siguientes nombres para que se muestren automáticamente:</p>
+
+      <div class="galeria-grid">
+        <div class="foto-card">
+          <div class="foto-marco">
+            <img src="./img/foto1-entorno.jpg" alt="Entorno natural de la Laguna del Padre" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto1-entorno.jpg</strong></span>
+          </div>
+          <div class="foto-pie">
+            <h4>Entorno Natural y Espejo de Agua</h4>
+            <p>Vegetación ribereña y humedal principal de la Laguna del Padre.</p>
+          </div>
+        </div>
+
+        <div class="foto-card">
+          <div class="foto-marco">
+            <img src="./img/foto2-caminata.jpg" alt="Visitantes caminando en senderos" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto2-caminata.jpg</strong></span>
+          </div>
+          <div class="foto-pie">
+            <h4>Visitantes Caminando</h4>
+            <p>Recorridos por las brechas y senderos naturales habilitados.</p>
+          </div>
+        </div>
+
+        <div class="foto-card">
+          <div class="foto-marco">
+            <img src="./img/foto3-viviendas.jpg" alt="Viviendas cercanas al polígono" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto3-viviendas.jpg</strong></span>
+          </div>
+          <div class="foto-pie">
+            <h4>Viviendas Cercanas</h4>
+            <p>Zona habitacional colindante con el área de amortiguamiento ejidal.</p>
+          </div>
+        </div>
+
+        <div class="foto-card">
+          <div class="foto-marco">
+            <img src="./img/foto4-comunidad.jpg" alt="Actividades comunitarias de rescate" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="foto-placeholder-texto" style="display:none;">📷 Colocar imagen en:<br><strong>public/img/foto4-comunidad.jpg</strong></span>
+          </div>
+          <div class="foto-pie">
+            <h4>Actividades Comunitarias</h4>
+            <p>Brigadas de limpieza, diagnóstico y participación estudiantil.</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  "Noticias y Crónicas": {
+    badge: "Avances y Equipo",
+    html: `
+      <div class="faq-lista">
+        <article class="faq-item">
+          <h3>Jornada Comunitaria de Saneamiento</h3>
+          <p>Vecinos, estudiantes del TecNM y voluntarios lograron retirar residuos plásticos y maleza acumulada en el acceso principal de la laguna.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Memoria Viva de Felipe Carrillo Puerto</h3>
+          <p>Pobladores mayores comparten relatos sobre cómo la Laguna del Padre ha sido punto de encuentro y frescura para generaciones enteras del Ejido.</p>
+        </article>
+      </div>
+    `
+  }
 };
 
-const RUTA_TITULOS_IMG = "assets";
-const EXTENSION_TITULOS_IMG = "png";
+// Recuperar sección y tema guardados previamente
+const seccionGuardada = localStorage.getItem("laguna_seccion_actual");
+let seccionActual = seccionesInfo[seccionGuardada] ? seccionGuardada : "Inicio";
+let modoClaro = localStorage.getItem("laguna_modo_claro") === "true";
 
-const GRUPOS_MENU = [
-  { id: "alimentos", titulo: "Alimentos", img: "assets/alimentos.png" },
-  { id: "bebidas", titulo: "Bebidas", img: "assets/bebidas.png" }
-];
+let tiempo = 0;
+let anchoPantalla = window.innerWidth;
+let altoPantalla = window.innerHeight;
+let cursorX = anchoPantalla / 2;
+let cursorY = altoPantalla / 2;
 
-const MENU_SECCIONES = [
-  {
-    id: "alitas",
-    grupo: "alimentos",
-    titulo: "Alitas",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "FRITAS, EMPANIZADAS, BBQ, TAMARINDO, HABANERO, BUFALO Y MANGO HABANERO.",
-      incluye: "",
-      variantes: [
-        { nombre: "7 PIEZAS", precio: 150 },
-        { nombre: "10 PIEZAS", precio: 185 },
-        { nombre: "14 PIEZAS", precio: 230 },
-        { nombre: "18 PIEZAS", precio: 300 }
-      ]
-    }
-  },
-  {
-    id: "boneless",
-    grupo: "alimentos",
-    titulo: "Boneless",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "BBQ, PIÑA, TAMARINDO, HABANERO PARMESANO, BUFALO Y MANGO HABANERO.",
-      incluye: "PAPAS A LA FRANCESA",
-      variantes: [
-        { nombre: "7 PIEZAS", precio: 160 },
-        { nombre: "10 PIEZAS", precio: 195 },
-        { nombre: "14 PIEZAS", precio: 240 }
-      ]
-    }
-  },
-  {
-    id: "hamburguesas",
-    grupo: "alimentos",
-    titulo: "Hamburguesas",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "PAPAS A LA FRANCESA",
-      variantes: [
-        { nombre: "CARNE DE CERDO", precio: 135 },
-        { nombre: "ARRACHERA", precio: 145 },
-        { nombre: "POLLO", precio: 145 },
-        { nombre: "HAWAIANA", precio: 145 }
-      ]
-    }
-  },
-  {
-    id: "hot-dog",
-    grupo: "alimentos",
-    titulo: "Hot Dog",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "PAPAS A LA FRANCESA",
-      variantes: [
-        { nombre: "HOT DOG SENCILLO", precio: 70 },
-        { nombre: "HOT DOG ESPECIAL", precio: 85 }
-      ]
-    }
-  },
-  {
-    id: "para-compartir",
-    grupo: "alimentos",
-    titulo: "Para Compartir",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      descripcion: "SUJETO A DISPONIBILIDAD",
-      variantes: [
-        { nombre: "ORDEN DE PAPAS A LA FRANCESA", precio: 95 },
-        { nombre: "GUACAMOLE", precio: 125 },
-        { nombre: "GUACAMOLE CON CHAPULINES OAXAQUEÑOS", precio: 140 }
-      ]
-    }
-  },
-  {
-    id: "nachos",
-    grupo: "alimentos",
-    titulo: "Nachos",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CHILLI BEANS", precio: 145 },
-        { nombre: "AL PASTOR", precio: 160 },
-        { nombre: "CHORIZO", precio: 155 },
-        { nombre: "PECHUGA DE POLLO", precio: 165 },
-        { nombre: "ARRACHERA", precio: 175 },
-        { nombre: "CARNE ASADA", precio: 160 }
-      ]
-    }
-  },
-  {
-    id: "especialidades",
-    grupo: "alimentos",
-    titulo: "Especialidades",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "FILETE DE ARRACHERA CON CHORIZO", precio: 255 },
-        { nombre: "TACOS DE ARRACHERA CON QUESO (3 PIEZAS)", precio: 175 },
-        { nombre: "PECHUGA DE POLLO AL GUSTO (AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA)", precio: 195 },
-        { nombre: "PECHUGA RELLENA DE ESPINACA CON SALSA DE 3 QUESOS", precio: 215 },
-        { nombre: "PECHUGA RELLENA DE CAMARON CON SALSA DE CHAMPIÑON", precio: 225 },
-        { nombre: "ENSALADA MIXTA CON PECHUGA DE POLLO", precio: 175 }
-      ]
-    }
-  },
-  {
-    id: "cortes-finos",
-    grupo: "alimentos",
-    titulo: "Cortes Finos",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      descripcion: "SUJETO A DISPONIBILIDAD.",
-      variantes: [
-        { nombre: "AL ROMERO O SALSA DE VINO TINTO" },
-        { nombre: "RIB EYE" },
-        { nombre: "NEW YORK" },
-        { nombre: "T-BONE" },
-        { nombre: "LANGOSTA" }
-      ]
-    }
-  },
-  {
-    id: "fajitas-con-queso-gratinado",
-    grupo: "alimentos",
-    titulo: "Fajitas Con Queso Gratinado",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "PECHUGA DE POLLO ARRACHERA", precio: 170 },
-        { nombre: "ARRACHERA", precio: 180 },
-        { nombre: "CARNE ASADA", precio: 160 }
-      ]
-    }
-  },
-  {
-    id: "alambres-con-queso-gratinado",
-    grupo: "alimentos",
-    titulo: "Alambres Con Queso Gratinado",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "PECHUGA DE POLLO ARRACHERA", precio: 175 },
-        { nombre: "ARRACHERA", precio: 185 },
-        { nombre: "CARNE ASADA", precio: 165 }
-      ]
-    }
-  },
-  {
-    id: "queso-fundido",
-    grupo: "alimentos",
-    titulo: "Queso Fundido",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CARNE ASADA", precio: 165 },
-        { nombre: "ARRACHERA", precio: 185 },
-        { nombre: "CHORIZO", precio: 160 },
-        { nombre: "CHAMPIÑONES", precio: 160 }
-      ]
-    }
-  },
-  {
-    id: "pastas",
-    grupo: "alimentos",
-    titulo: "Pastas",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CAMARÓN A LA ARRABIATA", precio: 175 },
-        { nombre: "BOLOÑESA", precio: 160 },
-        { nombre: "SALSA DE QUESO Y PECHUGA DE POLLO", precio: 170 },
-        { nombre: "SALSA DE QUESO Y CAMARONES", precio: 180 },
-        { nombre: "CURRY CON CAMARÓN", precio: 175 },
-        { nombre: "CURRY CON PECHUGA DE POLLO", precio: 170 },
-        { nombre: "BAMI GORENG CON CARNE ASADA", precio: 160 },
-        { nombre: "ALFREDO", precio: 160 },
-        { nombre: "ALFREDO CON CAMARÓN", precio: 190 },
-        { nombre: "ALFREDO CON PECHUGA DE POLLO", precio: 180 },
-        { nombre: "ALFREDO CON ARRACHERA", precio: 195 }
-      ]
-    }
-  },
-  {
-    id: "arroz-frito",
-    grupo: "alimentos",
-    titulo: "Arroz Frito",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "ARRACHERA", precio: 175 },
-        { nombre: "PECHUGA DE POLLO", precio: 170 },
-        { nombre: "CARNE ASADA", precio: 160 },
-        { nombre: "CAMARÓN", precio: 175 }
-      ]
-    }
-  },
-  {
-    id: "molcajetes",
-    grupo: "alimentos",
-    titulo: "Molcajetes",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CAMARÓN", precio: 265 },
-        { nombre: "ARRACHERA", precio: 270 },
-        { nombre: "CHULETA", precio: 250 },
-        { nombre: "PECHUGA DE POLLO", precio: 260 },
-        { nombre: "MAR Y TIERRA (ARRACHERA Y CAMARÓN)", precio: 295 }
-      ]
-    }
-  },
-  {
-    id: "camarones",
-    grupo: "alimentos",
-    titulo: "Camarones",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        {
-          nombre: "CAMARÓN AL GUSTO",
-          nota: "AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA.",
-          precio: 195
-        },
-        { nombre: "CAMARÓN EMPANIZADO CON PHILADELPHIA", precio: 205 },
-        { nombre: "CAMARÓN MOMIA (ENVUELTO CON TOCINO)", precio: 270 },
-        { nombre: "CAMARÓN AL COCO", precio: 205 },
-        { nombre: "TACOS DE CAMARÓN", precio: 175 },
-        { nombre: "CÓCTEL DE CAMARÓN", precio: 175 }
-      ]
-    }
-  },
-  {
-    id: "ceviche-y-mariscos",
-    grupo: "alimentos",
-    titulo: "Ceviche y Mariscos",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CEVICHE INDIVIDUAL", precio: 185 },
-        { nombre: "CEVICHE MEDIANO", precio: 260 },
-        { nombre: "CEVICHE GRANDE", precio: 330 },
-        { nombre: "SOPA DE MARISCOS", precio: 210 }
-      ]
-    }
-  },
-  {
-    id: "postres",
-    grupo: "alimentos",
-    titulo: "Postres",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "HELADO TEMPURA", precio: 75 },
-        { nombre: "BOLAS DE HELADO", precio: 65 }
-      ]
-    }
-  },
-  {
-    id: "bebidas-sin-alcohol",
-    grupo: "bebidas",
-    titulo: "Bebidas Sin Alcohol",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "CHOCO BANANA", precio: 75 },
-        { nombre: "FRESADA", precio: 75 },
-        { nombre: "CONGA", precio: 75 },
-        { nombre: "CLAMATO PREPARADO", precio: 75 },
-        { nombre: "LIMONADA", precio: 35 },
-        { nombre: "LIMONADA CON FRESA", precio: 40 },
-        { nombre: "LIMONADA CON PEPINO", precio: 40 },
-        { nombre: "NARANJADA", precio: 35 },
-        { nombre: "JAMAICA", precio: 35 },
-        { nombre: "REFRESCOS", precio: 30 },
-        { nombre: "AGUA EMBOTELLADA", precio: 30 },
-        { nombre: "CAFÉ AMERICANO", precio: 45 },
-        { nombre: "CAFÉ CON LECHE", precio: 55 },
-        { nombre: "CAPUCHINO", precio: 65 }
-      ]
-    }
-  },
-  {
-    id: "bebidas-con-alcohol",
-    grupo: "bebidas",
-    titulo: "Bebidas Con Alcohol",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "MARGARITA (LIMÓN / FRESA / TAMARINDO)", precio: 90 },
-        { nombre: "PIÑA COLADA", precio: 90 },
-        { nombre: "DAIQUIRI (LIMÓN, FRESA)", precio: 90 },
-        { nombre: "TEQUILA SUNRISE", precio: 90 },
-        { nombre: "DESARMADOR", precio: 85 },
-        { nombre: "SEX ON THE BEACH", precio: 90 },
-        { nombre: "LUCES DE LA HABANA", precio: 90 },
-        { nombre: "MOJITO", precio: 90 },
-        { nombre: "SUBMARINO", precio: 90 },
-        { nombre: "PERRO SALADO", precio: 85 },
-        { nombre: "PALOMA", precio: 85 },
-        { nombre: "GIN TONIC", precio: 85 },
-        { nombre: "CHOCO CHIPS", precio: 90 },
-        { nombre: "SANGRÍA", precio: 85 },
-        { nombre: "TINTO DE VERANO", precio: 90 },
-        { nombre: "VODKA TONIC", precio: 85 },
-        { nombre: "CAIPIRIÑA", precio: 85 },
-        { nombre: "MARTINI FRESA", precio: 95 },
-        { nombre: "MARTINI SUCIO", precio: 95 },
-        { nombre: "MARTINI MANZANA", precio: 95 },
-        { nombre: "ALFONSO XII", precio: 85 },
-        { nombre: "MEDIAS DE SEDA", precio: 85 },
-        { nombre: "CHARRO NEGRO", precio: 85 },
-        { nombre: "CUBA LIBRE", precio: 85 },
-        { nombre: "BLUE LAGOON", precio: 85 },
-        { nombre: "PERLA NEGRA", precio: 135 },
-        { nombre: "MEZCALITAS (JAMAICA / TAMARINDO / MARACUYÁ)", precio: 145 },
-        { nombre: "APEROL SPRITZ", precio: 135 },
-        { nombre: "NEGRONI", precio: 135 },
-        { nombre: "CARAJILLO CLÁSICO", precio: 135 },
-        { nombre: "CARAJILLO BAILEYS", precio: 145 }
-      ]
-    }
-  },
-  {
-    id: "vinos",
-    grupo: "bebidas",
-    titulo: "Vinos",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "VINO TINTO DE LA CASA", precio: 90 },
-        { nombre: "VINO BLANCO DE LA CASA", precio: 90 }
-      ]
-    }
-  },
-  {
-    id: "al-copeo",
-    grupo: "bebidas",
-    titulo: "Al Copeo",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "BRANDY TORRES", precio: 95 },
-        { nombre: "ETIQUETA NEGRA JW", precio: 110 },
-        { nombre: "ETIQUETA ROJA JW", precio: 95 },
-        { nombre: "RON BACARDÍ AÑEJO", precio: 85 },
-        { nombre: "RON BACARDÍ BLANCO", precio: 85 },
-        { nombre: "RON BACARDÍ SOLERA", precio: 90 },
-        { nombre: "RON CAPTAIN MORGAN", precio: 90 },
-        { nombre: "RON MALIBU", precio: 90 },
-        { nombre: "TEQUILA 1800", precio: 105 },
-        { nombre: "TEQUILA JOSÉ CUERVO REPOSADO", precio: 90 },
-        { nombre: "TEQUILA JOSÉ CUERVO TRADICIONAL", precio: 95 },
-        { nombre: "TEQUILA DON JULIO REPOSADO", precio: 105 },
-        { nombre: "TEQUILA DON JULIO BLANCO", precio: 110 },
-        { nombre: "TEQUILA HERRADURA ULTRA", precio: 115 },
-        { nombre: "TEQUILA CORRALEJO", precio: 110 },
-        { nombre: "VODKA GREY GOOSE", precio: 115 },
-        { nombre: "VODKA BELVEDERE", precio: 115 },
-        { nombre: "VODKA ABSOLUT", precio: 90 },
-        { nombre: "VODKA ABSOLUT MANDRIN", precio: 85 },
-        { nombre: "VODKA ABSOLUT RASPBERRY", precio: 85 },
-        { nombre: "VODKA SMIRNOFF", precio: 85 },
-        { nombre: "BAILEYS", precio: 90 },
-        { nombre: "WHISKY BUCHANAN'S 12 AÑOS", precio: 110 },
-        { nombre: "WHISKY CHIVAS REGAL", precio: 110 },
-        { nombre: "WHISKY JIM BEAM", precio: 90 },
-        { nombre: "WHISKY J&B", precio: 90 },
-        { nombre: "WHISKY JACK DANIEL'S", precio: 110 },
-        { nombre: "WHISKY WILLIAM LAWSON'S", precio: 85 },
-        { nombre: "COÑAC", precio: 140 },
-        { nombre: "LICOR 43", precio: 95 },
-        { nombre: "LICOR DE ANÍS SAMBUCA VACCARI", precio: 85 }
-      ]
-    }
-  },
-  {
-    id: "cervezas",
-    grupo: "bebidas",
-    titulo: "Cervezas",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "INDIO", precio: 40 },
-        { nombre: "SOL", precio: 40 },
-        { nombre: "TECATE LIGHT", precio: 40 },
-        { nombre: "XX LAGER", precio: 40 },
-        { nombre: "XX ÁMBAR", precio: 40 },
-        { nombre: "HEINEKEN", precio: 40 },
-        { nombre: "CORONA", precio: 40 },
-        { nombre: "PACÍFICO", precio: 40 },
-        { nombre: "VICTORIA", precio: 40 },
-        { nombre: "NEGRA MODELO", precio: 45 },
-        { nombre: "MODELO ESPECIAL", precio: 45 },
-        { nombre: "MICHELOB ULTRA", precio: 45 }
-      ]
-    }
-  },
-  {
-    id: "micheladas",
-    grupo: "bebidas",
-    titulo: "Micheladas",
-    usarImagenTitulo: true,
-    bloqueUnico: {
-      sabores: "",
-      incluye: "",
-      variantes: [
-        { nombre: "MICHELADA", precio: 85 },
-        { nombre: "OJO ROJO", precio: 90 },
-        { nombre: "CHELADA", precio: 85 },
-        { nombre: "MICHELADA LITRO", precio: 140 },
-        { nombre: "OJO ROJO LITRO", precio: 150 },
-        { nombre: "CHELADA LITRO", precio: 135 }
-      ]
-    }
-  }
-];
-
-const tituloEl = document.getElementById("titulo-restaurante");
-const subtituloEl = document.getElementById("subtitulo-restaurante");
-const pedidosEl = document.getElementById("pedidos-restaurante");
-const direccionEl = document.getElementById("direccion-restaurante");
-const direccionEnlaceEl = document.getElementById("direccion-enlace");
-const facebookEl = document.getElementById("facebook-restaurante");
-const facebookEnlaceEl = document.getElementById("facebook-enlace");
-const instagramEl = document.getElementById("instagram-restaurante");
-const instagramEnlaceEl = document.getElementById("instagram-enlace");
-const logoEl = document.getElementById("logo-restaurante");
-const seccionesEl = document.getElementById("menu-secciones");
-
-const formatearDinero = (monto) =>
-  new Intl.NumberFormat(DATOS_RESTAURANTE.locale, {
-    style: "currency",
-    currency: DATOS_RESTAURANTE.moneda
-  }).format(monto);
-
-const escaparHTML = (texto) =>
-  String(texto).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[char]));
-
-function obtenerUrlMapa(direccion) {
-  const destino = encodeURIComponent((direccion || "").trim());
-  const esApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
-  return esApple
-    ? `https://maps.apple.com/?daddr=${destino}&dirflg=d`
-    : `https://www.google.com/maps/dir/?api=1&destination=${destino}`;
+if (modoClaro) {
+  document.body.classList.add("modo-claro");
+  btnTema.textContent = "Modo Oscuro";
 }
 
-function obtenerSrcTitulo(sec) {
-  if (typeof sec.tituloImg === "string" && sec.tituloImg.trim()) {
-    return sec.tituloImg.trim();
-  }
-  const ext = (sec.tituloImgExt || EXTENSION_TITULOS_IMG).replace(/^\./, "");
-  return `${RUTA_TITULOS_IMG}/${sec.id}.${ext}`;
-}
+function mostrarSeccion(nombreSeccion) {
+  const datos = seccionesInfo[nombreSeccion];
+  if (!datos) return;
 
-function renderTituloSeccion(sec) {
-  const textoSeguro = escaparHTML(sec.titulo);
-  const fallbackHTML = `<span class="seccion-menu__texto">${textoSeguro}</span>`;
+  seccionActual = nombreSeccion;
+  localStorage.setItem("laguna_seccion_actual", nombreSeccion);
 
-  if (!sec.usarImagenTitulo && !sec.tituloImg) {
-    return fallbackHTML;
+  botonesNav.forEach((b) => {
+    b.classList.toggle("activo", b.dataset.seccion === nombreSeccion);
+  });
+
+  tituloSeccion.textContent = nombreSeccion;
+  badgeEstado.textContent = datos.badge;
+  contenidoSeccion.innerHTML = datos.html;
+
+  if (tarjetaCreador) {
+    tarjetaCreador.classList.toggle("oculto", nombreSeccion !== "Noticias y Crónicas");
   }
 
-  const src = escaparHTML(obtenerSrcTitulo(sec));
-  return `
-    <span class="seccion-menu__media">
-      <img
-        class="seccion-menu__img"
-        src="${src}"
-        alt="${textoSeguro}"
-        loading="lazy"
-        decoding="async"
-      />
-    </span>
-  `;
+  contenidoSeccion.querySelectorAll("[data-ir]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const destino = btn.dataset.ir;
+      mostrarSeccion(destino);
+      actualizarBarraEstado();
+    });
+  });
+
+  const tabsForm = contenidoSeccion.querySelectorAll(".tab-form-btn");
+  if (tabsForm.length > 0) {
+    tabsForm.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabsForm.forEach((t) => t.classList.remove("activo"));
+        tab.classList.add("activo");
+        contenidoSeccion.querySelectorAll(".panel-formulario").forEach((panel) => {
+          panel.style.display = "none";
+        });
+        const panelActivo = document.getElementById(`panel-${tab.dataset.form}`);
+        if (panelActivo) panelActivo.style.display = "block";
+      });
+    });
+  }
+
+  const formGrupos = document.getElementById("form-grupos");
+  if (formGrupos) {
+    formGrupos.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const resp = document.getElementById("grp-responsable").value.trim();
+      const fecha = document.getElementById("grp-fecha").value;
+      const asistentes = document.getElementById("grp-asistentes").value;
+      const act = document.getElementById("grp-actividad").value;
+      const folio = "GRP-" + Math.floor(1000 + Math.random() * 9000);
+
+      const caja = document.getElementById("res-form-grupos");
+      caja.style.display = "block";
+      caja.innerHTML = `<strong>✅ Solicitud registrada (Folio: ${folio})</strong><br>Responsable: <strong>${resp}</strong> | Fecha: <strong>${fecha}</strong> | Asistentes: <strong>${asistentes}</strong><br>Actividad: <em>${act}</em>. Compromiso ambiental aceptado.`;
+      formGrupos.reset();
+    });
+  }
+
+  const formIncidencias = document.getElementById("form-incidencias");
+  if (formIncidencias) {
+    formIncidencias.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tipo = document.getElementById("inc-tipo").value;
+      const ubicacion = document.getElementById("inc-ubicacion").value.trim();
+      const folio = "INC-" + Math.floor(1000 + Math.random() * 9000);
+
+      const caja = document.getElementById("res-form-incidencias");
+      caja.style.display = "block";
+      caja.innerHTML = `<strong>⚠️ Reporte enviado (Folio: ${folio})</strong><br>Tipo: <strong>${tipo}</strong> | Ubicación: <strong>${ubicacion}</strong>.<br>Tu reporte ciudadano quedó registrado para seguimiento del comité de conservación.`;
+      formIncidencias.reset();
+    });
+  }
+
+  const formIdeas = document.getElementById("form-ideas");
+  if (formIdeas) {
+    formIdeas.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const autor = document.getElementById("idea-autor").value.trim() || "Ciudadano";
+      const categoria = document.getElementById("idea-categoria").value;
+      const folio = "IDEA-" + Math.floor(1000 + Math.random() * 9000);
+
+      const caja = document.getElementById("res-form-ideas");
+      caja.style.display = "block";
+      caja.innerHTML = `<strong>💡 ¡Gracias por tu aporte, ${autor}! (Folio: ${folio})</strong><br>Tu propuesta en la categoría <em>"${categoria}"</em> ha sido almacenada en el buzón participativo de la Laguna del Padre.`;
+      formIdeas.reset();
+    });
+  }
 }
 
-function renderEncabezadoGrupo(grupo) {
-  const textoSeguro = escaparHTML(grupo.titulo);
-  const srcSeguro = escaparHTML(grupo.img);
-  return `
-    <div class="grupo-menu__encabezado">
-      <img
-        class="grupo-menu__img"
-        src="${srcSeguro}"
-        alt="${textoSeguro}"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  `;
+mostrarSeccion(seccionActual);
+
+function redimensionar() {
+  const dpr = window.devicePixelRatio || 1;
+  anchoPantalla = window.innerWidth;
+  altoPantalla = window.innerHeight;
+
+  canvas.width = anchoPantalla * dpr;
+  canvas.height = altoPantalla * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function activarFallbackImagenesTitulo() {
-  if (!seccionesEl) return;
-  seccionesEl.querySelectorAll(".seccion-menu__img").forEach((img) => {
-    img.addEventListener(
-      "error",
-      () => {
-        const media = img.closest(".seccion-menu__media");
-        const texto = img.getAttribute("alt") || "";
-        if (media) {
-          media.outerHTML = `<span class="seccion-menu__texto">${escaparHTML(texto)}</span>`;
-        }
-      },
-      { once: true }
+window.addEventListener("resize", redimensionar);
+window.addEventListener("orientationchange", redimensionar);
+redimensionar();
+
+function actualizarBarraEstado(extra = "") {
+  const textoTema = modoClaro ? "Claro" : "Oscuro";
+  estadoTexto.textContent = `Sección: ${seccionActual} | Tema: ${textoTema}${extra ? " | " + extra : " | Proyecto Ejido - TecNM FCP"}`;
+}
+
+actualizarBarraEstado();
+
+// 1. Navegación entre botones
+botonesNav.forEach((boton) => {
+  boton.addEventListener("click", () => {
+    mostrarSeccion(boton.dataset.seccion);
+    menuNavegacion.classList.remove("abierto");
+    actualizarBarraEstado();
+  });
+});
+
+// 2. Menú móvil
+btnMenuMovil.addEventListener("click", () => {
+  menuNavegacion.classList.toggle("abierto");
+});
+
+// 3. Buscador con Lupa
+function ejecutarBusqueda() {
+  const termino = inputBuscador.value.trim().toLowerCase();
+  if (!termino) return;
+
+  if (tarjetaCreador) {
+    tarjetaCreador.classList.add("oculto");
+  }
+
+  const tempDiv = document.createElement("div");
+  const resultados = Object.entries(seccionesInfo).filter(([titulo, data]) => {
+    tempDiv.innerHTML = data.html;
+    return (
+      titulo.toLowerCase().includes(termino) ||
+      tempDiv.textContent.toLowerCase().includes(termino)
     );
   });
+
+  tituloSeccion.textContent = `Búsqueda: "${inputBuscador.value.trim()}"`;
+  badgeEstado.textContent = `${resultados.length} resultado(s)`;
+
+  if (resultados.length > 0) {
+    const botonesResultados = resultados
+      .map(
+        ([titulo]) =>
+          `<button class="btn-accion" style="margin: 0.3rem 0.3rem 0 0;" data-ir="${titulo}">Ir a ${titulo}</button>`
+      )
+      .join("");
+    contenidoSeccion.innerHTML = `<p>Encontramos información relacionada en los siguientes módulos:</p><div class="acciones-fila">${botonesResultados}</div>`;
+
+    contenidoSeccion.querySelectorAll("[data-ir]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const destino = btn.dataset.ir;
+        mostrarSeccion(destino);
+        actualizarBarraEstado();
+      });
+    });
+  } else {
+    contenidoSeccion.innerHTML = `<p>No se encontraron coincidencias para "${inputBuscador.value.trim()}".</p>`;
+  }
+
+  botonesNav.forEach((b) => b.classList.remove("activo"));
+  actualizarBarraEstado(`Buscando: "${inputBuscador.value.trim()}"`);
 }
 
-function activarFallbackImagenesGrupo() {
-  if (!seccionesEl) return;
-  seccionesEl.querySelectorAll(".grupo-menu__img").forEach((img) => {
-    img.addEventListener(
-      "error",
-      () => {
-        const encabezado = img.closest(".grupo-menu__encabezado");
-        const texto = img.getAttribute("alt") || "";
-        if (encabezado) {
-          encabezado.innerHTML = `<span class="grupo-menu__texto">${escaparHTML(texto)}</span>`;
-        }
-      },
-      { once: true }
-    );
-  });
+btnLupa.addEventListener("click", () => {
+  if (inputBuscador.classList.contains("oculto")) {
+    inputBuscador.classList.remove("oculto");
+    inputBuscador.focus();
+  } else if (inputBuscador.value.trim() !== "") {
+    ejecutarBusqueda();
+  } else {
+    inputBuscador.classList.add("oculto");
+  }
+});
+
+inputBuscador.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") ejecutarBusqueda();
+  if (e.key === "Escape") inputBuscador.classList.add("oculto");
+});
+
+// 4. Modo Claro / Oscuro
+btnTema.addEventListener("click", () => {
+  modoClaro = !modoClaro;
+  localStorage.setItem("laguna_modo_claro", modoClaro);
+  document.body.classList.toggle("modo-claro", modoClaro);
+  btnTema.textContent = modoClaro ? "Modo Oscuro" : "Modo Claro";
+  actualizarBarraEstado();
+});
+
+// 5. Interacción del mouse/toque con el agua del Canvas
+const ondasToque = [];
+
+function registrarOnda(x, y) {
+  ondasToque.push({ x, y, radio: 8, opacidad: 0.35 });
+  if (ondasToque.length > 12) ondasToque.shift();
 }
 
-function pintarCabecera() {
-  document.title = DATOS_RESTAURANTE.nombre;
-  if (tituloEl) tituloEl.textContent = DATOS_RESTAURANTE.nombre;
-  if (subtituloEl) {
-    subtituloEl.textContent = DATOS_RESTAURANTE.horario || DATOS_RESTAURANTE.subtitulo || "";
+window.addEventListener("mousemove", (e) => {
+  cursorX = e.clientX;
+  cursorY = e.clientY;
+  if (Math.random() < 0.25) registrarOnda(cursorX, cursorY);
+});
+
+window.addEventListener("touchmove", (e) => {
+  if (e.touches.length > 0) {
+    cursorX = e.touches[0].clientX;
+    cursorY = e.touches[0].clientY;
+    if (Math.random() < 0.35) registrarOnda(cursorX, cursorY);
   }
-  if (pedidosEl) {
-    pedidosEl.textContent = DATOS_RESTAURANTE.pedidosOReservaciones || "";
-  }
-  if (direccionEl) {
-    direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
-  }
-  if (direccionEnlaceEl && DATOS_RESTAURANTE.direccion) {
-    direccionEnlaceEl.href = obtenerUrlMapa(DATOS_RESTAURANTE.direccion);
-  }
-  if (facebookEl) {
-    facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
-  }
-  if (facebookEnlaceEl && DATOS_RESTAURANTE.facebookUrl) {
-    facebookEnlaceEl.href = DATOS_RESTAURANTE.facebookUrl;
-  }
-  if (instagramEl) {
-    instagramEl.textContent = DATOS_RESTAURANTE.instagram || "Instagram";
-  }
-  if (instagramEnlaceEl && DATOS_RESTAURANTE.instagramUrl) {
-    instagramEnlaceEl.href = DATOS_RESTAURANTE.instagramUrl;
-  }
-  if (logoEl && DATOS_RESTAURANTE.logo) {
-    logoEl.src = DATOS_RESTAURANTE.logo;
-    logoEl.alt = DATOS_RESTAURANTE.logoAlt || DATOS_RESTAURANTE.nombre;
+}, { passive: true });
+
+// =========================================================
+// 6. SISTEMA DE SOMBRAS DE PECES EN LA LAGUNA
+// =========================================================
+const peces = [];
+const TOTAL_PECES = 9;
+
+function crearPez(inicioAleatorio = true) {
+  const vaDerecha = Math.random() > 0.5;
+  const tamano = 14 + Math.random() * 18;
+  const velocidadBase = 0.45 + Math.random() * 0.75;
+
+  return {
+    x: inicioAleatorio
+      ? Math.random() * anchoPantalla
+      : vaDerecha
+      ? -60
+      : anchoPantalla + 60,
+    y: altoPantalla * (0.32 + Math.random() * 0.6),
+    vx: vaDerecha ? velocidadBase : -velocidadBase,
+    vy: (Math.random() - 0.5) * 0.15,
+    tamano: tamano,
+    faseCola: Math.random() * Math.PI * 2,
+    velocidadCola: 0.14 + Math.random() * 0.08,
+    opacidad: 0.09 + Math.random() * 0.09,
+    tiempoCambio: 120 + Math.floor(Math.random() * 240)
+  };
+}
+
+for (let i = 0; i < TOTAL_PECES; i++) {
+  peces.push(crearPez(true));
+}
+
+function actualizarYDibujarPeces() {
+  for (let i = 0; i < peces.length; i++) {
+    const p = peces[i];
+
+    p.tiempoCambio--;
+    if (p.tiempoCambio <= 0) {
+      p.vy = (Math.random() - 0.5) * 0.3;
+      const signo = p.vx >= 0 ? 1 : -1;
+      p.vx = signo * (0.45 + Math.random() * 0.8);
+      p.tiempoCambio = 150 + Math.floor(Math.random() * 250);
+    }
+
+    const dx = p.x - cursorX;
+    const dy = p.y - cursorY;
+    const distCursor = Math.hypot(dx, dy);
+    if (distCursor < 110 && distCursor > 1) {
+      p.vx += (dx / distCursor) * 0.06;
+      p.vy += (dy / distCursor) * 0.04;
+    }
+
+    const velActual = Math.hypot(p.vx, p.vy);
+    if (velActual > 2.2) {
+      p.vx = (p.vx / velActual) * 2.2;
+      p.vy = (p.vy / velActual) * 2.2;
+    }
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.faseCola += p.velocidadCola + velActual * 0.06;
+
+    const minAguaY = altoPantalla * 0.3;
+    const maxAguaY = altoPantalla * 0.94;
+    if (p.y < minAguaY) p.vy += 0.02;
+    if (p.y > maxAguaY) p.vy -= 0.02;
+
+    if (p.x < -90 || p.x > anchoPantalla + 90) {
+      peces[i] = crearPez(false);
+      continue;
+    }
+
+    const angulo = Math.atan2(p.vy, p.vx);
+    const movimientoCola = Math.sin(p.faseCola) * (p.tamano * 0.24);
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(angulo);
+
+    ctx.fillStyle = modoClaro
+      ? `rgba(6, 78, 59, ${p.opacidad})`
+      : `rgba(45, 212, 191, ${p.opacidad * 0.85})`;
+
+    ctx.beginPath();
+    ctx.moveTo(p.tamano * 0.65, 0);
+    ctx.quadraticCurveTo(0, -p.tamano * 0.28, -p.tamano * 0.55, movimientoCola * 0.3);
+    ctx.lineTo(-p.tamano * 0.95, -p.tamano * 0.24 + movimientoCola);
+    ctx.lineTo(-p.tamano * 0.82, movimientoCola);
+    ctx.lineTo(-p.tamano * 0.95, p.tamano * 0.24 + movimientoCola);
+    ctx.lineTo(-p.tamano * 0.55, movimientoCola * 0.3);
+    ctx.quadraticCurveTo(0, p.tamano * 0.28, p.tamano * 0.65, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
   }
 }
 
-function pintarBloqueUnico(bloque) {
-  const variantesHTML = (bloque.variantes || [])
-    .map((v) => {
-      const precioHTML =
-        typeof v.precio === "number" && !Number.isNaN(v.precio)
-          ? `<span class="tarjeta-platillo__precio">${formatearDinero(v.precio)}</span>`
-          : "";
+// =========================================================
+// 7. BUCLE PRINCIPAL DE ANIMACIÓN DEL AGUA
+// =========================================================
+function animar() {
+  tiempo += 0.018;
 
-      const notaHTML = v.nota
-        ? `<p class="tarjeta-platillo__nota">${escaparHTML(v.nota)}</p>`
-        : "";
+  const gradienteFondo = ctx.createLinearGradient(0, 0, 0, altoPantalla);
+  if (modoClaro) {
+    gradienteFondo.addColorStop(0, "#f8fafc");
+    gradienteFondo.addColorStop(1, "#e0f2fe");
+  } else {
+    gradienteFondo.addColorStop(0, "#09090b");
+    gradienteFondo.addColorStop(1, "#081c24");
+  }
+  ctx.fillStyle = gradienteFondo;
+  ctx.fillRect(0, 0, anchoPantalla, altoPantalla);
 
-      return `
-        <div class="tarjeta-platillo__fila">
-          <div class="tarjeta-platillo__info">
-            <span class="tarjeta-platillo__titulo">${escaparHTML(v.nombre)}</span>
-            ${notaHTML}
-          </div>
-          ${precioHTML}
-        </div>
-      `;
-    })
-    .join("");
+  actualizarYDibujarPeces();
 
-  const descripcionHTML = bloque.descripcion
-    ? `<p class="tarjeta-platillo__desc tarjeta-platillo__desc--top">${escaparHTML(bloque.descripcion)}</p>`
-    : "";
+  const totalCapas = 6;
+  for (let i = 0; i < totalCapas; i++) {
+    const progreso = i / totalCapas;
+    const nivelBaseY = altoPantalla * (0.28 + progreso * 0.68);
+    const velocidad = tiempo * (0.7 + i * 0.15);
+    const amplitud = 14 + i * 3;
+    const frecuencia = 0.0035 - i * 0.0002;
 
-  const incluyeHTML = bloque.incluye
-    ? `<p class="tarjeta-platillo__incluye tarjeta-platillo__incluye--top"><strong>Incluye:</strong> ${escaparHTML(bloque.incluye)}</p>`
-    : "";
+    ctx.beginPath();
+    ctx.moveTo(0, altoPantalla);
 
-  const saboresHTML = bloque.sabores
-    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(bloque.sabores)}</p>`
-    : "";
+    for (let x = 0; x <= anchoPantalla + 20; x += 20) {
+      const ondaPrincipal = Math.sin(x * frecuencia + velocidad + i * 1.4) * amplitud;
+      const ondaSecundaria = Math.cos(x * (frecuencia * 2.1) - velocidad * 0.8) * (amplitud * 0.35);
 
-  return `
-    <article class="tarjeta-platillo tarjeta-platillo--bloque">
-      <div>
-        ${descripcionHTML}
-        ${incluyeHTML}
-        <div class="tarjeta-platillo__lista">${variantesHTML}</div>
-        ${saboresHTML}
-      </div>
-    </article>
-  `;
-}
+      const dist = Math.hypot(x - cursorX, nivelBaseY - cursorY);
+      const empujeCursor = Math.max(0, 150 - dist) * 0.08;
 
-function pintarMenu() {
-  if (!seccionesEl) return;
+      const y = nivelBaseY + ondaPrincipal + ondaSecundaria + empujeCursor;
+      ctx.lineTo(x, y);
+    }
 
-  if (!MENU_SECCIONES.length) {
-    seccionesEl.innerHTML = `<p>No hay platillos disponibles.</p>`;
-    return;
+    ctx.lineTo(anchoPantalla, altoPantalla);
+    ctx.closePath();
+
+    if (modoClaro) {
+      ctx.fillStyle = `rgba(2, 132, 199, ${0.035 + progreso * 0.025})`;
+      ctx.strokeStyle = `rgba(2, 132, 199, ${0.14 + progreso * 0.04})`;
+    } else {
+      ctx.fillStyle = `rgba(20, 184, 166, ${0.03 + progreso * 0.02})`;
+      ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 + progreso * 0.04})`;
+    }
+
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
   }
 
-  seccionesEl.innerHTML = GRUPOS_MENU
-    .map((grupo) => {
-      const seccionesGrupo = MENU_SECCIONES.filter(
-        (sec) => (sec.grupo || "alimentos") === grupo.id
-      );
-      if (!seccionesGrupo.length) return "";
+  for (let i = ondasToque.length - 1; i >= 0; i--) {
+    const onda = ondasToque[i];
+    onda.radio += 1.4;
+    onda.opacidad -= 0.008;
 
-      const seccionesHTML = seccionesGrupo
-        .map((sec) => {
-          const contenidoGrid = sec.bloqueUnico
-            ? pintarBloqueUnico(sec.bloqueUnico)
-            : (sec.platillos || [])
-                .map((platillo) => {
-                  const saboresHTML = platillo.sabores
-                    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(platillo.sabores)}</p>`
-                    : "";
+    if (onda.opacidad <= 0) {
+      ondasToque.splice(i, 1);
+      continue;
+    }
 
-                  const incluyeHTML = platillo.incluye
-                    ? `<p class="tarjeta-platillo__incluye"><strong>Incluye:</strong> ${escaparHTML(platillo.incluye)}</p>`
-                    : "";
+    ctx.beginPath();
+    ctx.ellipse(onda.x, onda.y, onda.radio * 1.6, onda.radio * 0.65, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = modoClaro
+      ? `rgba(2, 132, 199, ${onda.opacidad})`
+      : `rgba(45, 212, 191, ${onda.opacidad})`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
 
-                  const descHTML =
-                    !saboresHTML && !incluyeHTML && platillo.descripcion
-                      ? `<p class="tarjeta-platillo__desc">${escaparHTML(platillo.descripcion)}</p>`
-                      : "";
-
-                  const precioHTML =
-                    typeof platillo.precio === "number" && !Number.isNaN(platillo.precio)
-                      ? `<span class="tarjeta-platillo__precio">${formatearDinero(platillo.precio)}</span>`
-                      : "";
-
-                  return `
-                    <article class="tarjeta-platillo">
-                      <div>
-                        <div class="tarjeta-platillo__cabecera">
-                          <h3 class="tarjeta-platillo__titulo">${escaparHTML(platillo.nombre)}</h3>
-                          ${precioHTML}
-                        </div>
-                        ${saboresHTML}
-                        ${incluyeHTML}
-                        ${descHTML}
-                      </div>
-                    </article>
-                  `;
-                })
-                .join("");
-
-          return `
-            <section class="seccion-menu" data-seccion="${escaparHTML(sec.id)}">
-              <h2 class="seccion-menu__titulo">
-                ${renderTituloSeccion(sec)}
-              </h2>
-              <div class="grid-menu">
-                ${contenidoGrid}
-              </div>
-            </section>
-          `;
-        })
-        .join("");
-
-      return `
-        <div class="grupo-menu" data-grupo="${escaparHTML(grupo.id)}">
-          ${renderEncabezadoGrupo(grupo)}
-          ${seccionesHTML}
-        </div>
-      `;
-    })
-    .join("");
-
-  activarFallbackImagenesGrupo();
-  activarFallbackImagenesTitulo();
+  requestAnimationFrame(animar);
 }
 
-pintarCabecera();
-pintarMenu();
+animar();
